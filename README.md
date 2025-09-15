@@ -120,11 +120,13 @@ Custom helpers under `tests/helpers/`:
 ```
 
 ## 🔁 Automatic DB Reset Per Test (optional)
-If you provide DB credentials in `.env`, the test runner imports `tests/fixtures/sql/local.sql` after each test using the `mysql` CLI. This ensures a clean baseline between tests.
+If you set `DB_RESET_SQL` in `.env`, the test runner imports that SQL file after each test to ensure a clean baseline. If `DB_RESET_SQL` is not set or the file is missing, the reset is skipped.
 
-- Requires `mysql` CLI in your PATH
-- Configured via `config/db-reset-reporter.js`
-- Test execution runs with a single worker and `fullyParallel: false` to avoid race conditions during reset
+- Set `DB_RESET_SQL` to an absolute path or a path relative to the repo root (e.g., `tests/fixtures/sql/local.sql`).
+- Provide DB credentials (`DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME`) or set `WP_PATH` to use WP‑CLI.
+- Requires `mysql` CLI in your PATH (unless using WP‑CLI via `WP_PATH`).
+- Configured via `config/db-reset-reporter.js`.
+- Test execution runs with a single worker and `fullyParallel: false` to avoid race conditions during reset.
 
 ## 📖 Additional Resources
 - [Playwright Documentation](https://playwright.dev/)

@@ -19,7 +19,8 @@ const STORAGE_STATE_PATH =
  * @see https://playwright.dev/docs/test-configuration
  */
 module.exports = defineConfig({
-  testDir: fileURLToPath(new URL("./tests", "file:" + __filename).href),
+  // Keep it simple to avoid path resolution issues in TS
+  testDir: './tests',
 
   snapshotPathTemplate: '{snapshotDir}/{arg}{ext}',
 
@@ -28,16 +29,19 @@ module.exports = defineConfig({
   globalSetup: fileURLToPath(
     new URL("./config/global-setup.js", "file:" + __filename).href
   ),
-  /* Run tests in files in parallel */
-  fullyParallel: true,
+  /* Run tests serially to avoid DB reset races */
+  fullyParallel: false,
   /* Fail the build on CI if you accidentally left test.only in the source code. */
   forbidOnly: !!process.env.CI,
   /* Retry on CI only */
   retries: process.env.CI ? 2 : 0,
-  /* Opt out of parallel tests on CI. */
-  workers: process.env.CI ? 1 : undefined,
-  /* Reporter to use. See https://playwright.dev/docs/test-reporters */
-  reporter: "html",
+  /* Use a single worker to avoid DB contention */
+  workers: 1,
+  /* Reporter to use. Includes custom DB reset after each test. */
+  reporter: [
+    ["html"],
+    ["./config/db-reset-reporter.js", {}],
+  ],
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
     storageState: STORAGE_STATE_PATH,
