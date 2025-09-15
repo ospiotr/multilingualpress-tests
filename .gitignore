@@ -43,3 +43,4 @@ Thumbs.db
 # Caches
 .cache/
 .eslintcache
+tests/fixtures/sql/local.sql

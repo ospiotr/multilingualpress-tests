@@ -55,6 +55,12 @@ MLP_PRODUCT_ID=
 # OpenAI Integration
 MLP_OPENAI_KEY=
 
+# Database reset (optional, for per-test reset)
+DB_HOST=
+DB_PORT=
+DB_USER=
+DB_PASSWORD=
+DB_NAME=
 ```
 
 ## 🚀 Running Tests
@@ -104,11 +110,21 @@ Custom helpers under `tests/helpers/`:
 │   │   ├── license.ts
 │   │   ├── modules.ts
 │   │   └── translation.ts
+│   └── fixtures/
+│       └── sql/
+│           └── local.sql
 ├── .env
 ├── package.json
 ├── playwright.config.js
 ├── README.md
 ```
+
+## 🔁 Automatic DB Reset Per Test (optional)
+If you provide DB credentials in `.env`, the test runner imports `tests/fixtures/sql/local.sql` after each test using the `mysql` CLI. This ensures a clean baseline between tests.
+
+- Requires `mysql` CLI in your PATH
+- Configured via `config/db-reset-reporter.js`
+- Test execution runs with a single worker and `fullyParallel: false` to avoid race conditions during reset
 
 ## 📖 Additional Resources
 - [Playwright Documentation](https://playwright.dev/)

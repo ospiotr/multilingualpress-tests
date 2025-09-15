@@ -29,16 +29,19 @@ module.exports = defineConfig({
     new URL("./config/global-setup.js", "file:" + __filename).href
   ),
   //   testDir: './specs',
-  /* Run tests in files in parallel */
-  fullyParallel: true,
+  /* Run tests serially to avoid DB reset races */
+  fullyParallel: false,
   /* Fail the build on CI if you accidentally left test.only in the source code. */
   forbidOnly: !!process.env.CI,
   /* Retry on CI only */
   retries: process.env.CI ? 2 : 0,
-  /* Opt out of parallel tests on CI. */
-  workers: process.env.CI ? 1 : undefined,
-  /* Reporter to use. See https://playwright.dev/docs/test-reporters */
-  reporter: "html",
+  /* Use a single worker to avoid DB contention */
+  workers: 1,
+  /* Reporter to use. Includes custom DB reset after each test. */
+  reporter: [
+    ["html"],
+    fileURLToPath(new URL("./config/db-reset-reporter.js", "file:" + __filename).href),
+  ],
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
     storageState: STORAGE_STATE_PATH,
