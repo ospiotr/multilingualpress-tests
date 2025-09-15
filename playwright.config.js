@@ -23,7 +23,7 @@ module.exports = defineConfig({
 
   snapshotPathTemplate: '{snapshotDir}/{arg}{ext}',
 
-  snapshotDir: 'specs/visual-automation-snapshots',
+  snapshotDir: 'tests/visual-automation-snapshots',
 
   globalSetup: fileURLToPath(
     new URL("./config/global-setup.js", "file:" + __filename).href
